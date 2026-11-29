@@ -7,7 +7,7 @@ from atcoder.lazysegtree import LazySegTree
 A=list(map(int,input().split()))
 INF=1<<60
 
-# 区間加算・区間最小/最大値
+# 区間加算（+f）・区間最小/最大値
 lazyseg=LazySegTree(
     op=min,  # max
     e=INF,   # -INF
@@ -17,7 +17,7 @@ lazyseg=LazySegTree(
     v=A
 )
 
-# 区間加算・区間和
+# 区間加算（+f）・区間和
 lazyseg=LazySegTree(
     op=lambda x,y:(x[0]+y[0],x[1]+y[1]),
     e=(0,0),
@@ -27,7 +27,7 @@ lazyseg=LazySegTree(
     v=[(a,1) for a in A]  # (区間和,区間長)を保持
 )
 
-# 区間更新・区間最小/最大値
+# 区間更新（fに置換）・区間最小/最大値
 lazyseg=LazySegTree(
     op=min,  # max
     e=INF,   # -INF
@@ -37,7 +37,7 @@ lazyseg=LazySegTree(
     v=A
 )
 
-# 区間更新・区間和
+# 区間更新（fに置換）・区間和
 lazyseg=LazySegTree(
     op=lambda x,y:(x[0]+y[0],x[1]+y[1]),
     e=(0,0),
@@ -48,6 +48,7 @@ lazyseg=LazySegTree(
 )
 
 # 区間アフィン変換（x ↦ ax + b）・区間和（MODで割った余り）
+# lazyseg.apply(l,r,(a,b)) で区間 [l,r) の各要素を変換
 MOD=998244353
 lazyseg=LazySegTree(
     op=lambda x,y:((x[0]+y[0])%MOD,x[1]+y[1]),         
