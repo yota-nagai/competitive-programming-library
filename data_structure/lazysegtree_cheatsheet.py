@@ -46,3 +46,14 @@ lazyseg=LazySegTree(
     id_=None,
     v=[(a,1) for a in A]  # (区間和,区間長)を保持
 )
+
+# 区間アフィン変換（x ↦ ax + b）・区間和（MODで割った余り）
+MOD=998244353
+lazyseg=LazySegTree(
+    op=lambda x,y:((x[0]+y[0])%MOD,x[1]+y[1]),         
+    e=(0,0),
+    mapping=lambda f,x:((f[0]*x[0]+f[1]*x[1])%MOD,x[1]),
+    composition=lambda f,g:((f[0]*g[0])%MOD,(f[0]*g[1]+f[1])%MOD),
+    id_=(1,0),
+    v=[(a%MOD,1) for a in A]  # (区間和,区間長)を保持  
+)
