@@ -58,3 +58,14 @@ lazyseg=LazySegTree(
     id_=(1,0),
     v=[(a%MOD,1) for a in A]  # (区間和,区間長)を保持  
 )
+
+# 区間01反転・区間和
+# lazyseg.apply(l,r,1) で区間 [l,r) の各要素を反転
+lazyseg=LazySegTree(
+    op=lambda x,y:(x[0]+y[0],x[1]+y[1]),
+    e=(0,0),
+    mapping=lambda f,x:(x[1]-x[0],x[1]) if f==1 else x,
+    composition=lambda f,g:f^g,
+    id_=0,
+    v=[(a,1) for a in A]  # (区間和,区間長)を保持
+)
