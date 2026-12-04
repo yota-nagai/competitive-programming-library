@@ -11,16 +11,15 @@ class LCA:
         self.parent=[[-1]*self.n for _ in range(self.K)]
         self.depth=[-1]*self.n
 
-        import sys
-        sys.setrecursionlimit(10**8)
-        def dfs(v,p,d):  
-            self.depth[v]=d
-            for nv in graph[v]:
-                if nv==p:
-                    continue
-                self.parent[0][nv]=v
-                dfs(nv,v,d+1)        
-        dfs(self.root,-1,0)
+        self.depth[self.root]=0
+        stack=[self.root]
+        while len(stack)>0:
+            i=stack.pop()
+            for j in graph[i]:
+                if j!=self.parent[0][i]:
+                    self.parent[0][j]=i
+                    self.depth[j]=self.depth[i]+1
+                    stack.append(j)
 
         # ダブリングで parent[k][v]:=頂点vから2^k個上の祖先 を求める
         for k in range(1,self.K):
