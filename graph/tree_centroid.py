@@ -9,29 +9,37 @@ sys.setrecursionlimit(10**8)
 
 # 木の重心を求める     ※ 1つ or 2つ（その場合は隣接）存在するのでリストで返す
 def tree_centroid(graph):
-    def dfs(v,parent):  
-        for nv in graph[v]:
-            if nv==parent:
+    n=len(graph)
+    parent=[-1]*n
+    order=[]
+
+    root=0
+    stack=[root]
+    while len(stack)>0:
+        i=stack.pop()
+        order.append(i)
+        for j in graph[i]:
+            if j==parent[i]:
                 continue
-            dfs(nv,v)
-        
+            parent[j]=i
+            stack.append(j)
+
+    subtree_size=[0]*n
+    centroid=[]
+    for v in reversed(order):
         subtree_size[v]=1
         flag=True
         for nv in graph[v]:
-            if nv==parent:
+            if nv==parent[v]:
                 continue
             subtree_size[v]+=subtree_size[nv]
-            if subtree_size[nv]>N//2:
+            if subtree_size[nv]>n//2:
                 flag=False
-        if N-subtree_size[v]>N//2:
+        if n-subtree_size[v]>n//2:
             flag=False
         if flag:
             centroid.append(v)
-
-    N=len(graph)
-    subtree_size=[0]*(len(graph))
-    centroid=[]
-    dfs(0,-1)
+            
     return centroid
 
 
