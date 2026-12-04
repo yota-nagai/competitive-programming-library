@@ -1,6 +1,3 @@
-import sys
-sys.setrecursionlimit(10**8)
-
 # 木の直径：木の中で最も離れた2頂点間の距離 
 # 任意の頂点vについて, 木の直径の端点 p1,p2 のいずれかはvから最も遠い
 
@@ -10,32 +7,36 @@ def tree_diameter(graph,weighted):
     weighted = True : 重み付き木 
     weighted = False: 重みなし木
     """
-    if weighted:
-        def dfs(i):
-            visited[i]=True
-            for j,c in graph[i]:
-                if not visited[j]:
-                    dist[j]=dist[i]+c
-                    previous_node[j]=i
-                    dfs(j)
-    else:
-        def dfs(i):
-            visited[i]=True
-            for j in graph[i]:
-                if not visited[j]:
+    def dfs(start):
+        parent=[-1]*n
+        dist=[-1]*n
+        dist[start]=0
+        stack=[start]
+        if weighted:
+            while len(stack)>0:
+                i=stack.pop()
+                for j,w in graph[i]:
+                    if j==parent[i]:
+                        continue
+                    parent[j]=i
+                    dist[j]=dist[i]+w
+                    stack.append(j)
+        else:
+            while len(stack)>0:
+                i=stack.pop()
+                for j in graph[i]:
+                    if j==parent[i]:
+                        continue
+                    parent[j]=i
                     dist[j]=dist[i]+1
-                    previous_node[j]=i
-                    dfs(j)     
-     
+                    stack.append(j)           
+        return dist,parent       
+
     n=len(graph)
-    visited,dist,previous_node=[False]*n,[-1]*n,[-1]*n
-    dist[0]=0
-    dfs(0)
-    p1=dist.index(max(dist))
-    visited,dist,previous_node=[False]*n,[-1]*n,[-1]*n
-    dist[p1]=0
-    dfs(p1)
-    p2=dist.index(max(dist))
+    dist1,parent1=dfs(0)
+    p1=dist1.index(max(dist1))
+    dist2,parent2=dfs(p1)
+    p2=dist2.index(max(dist2))
 
     path=[]
     i=p2
@@ -43,9 +44,9 @@ def tree_diameter(graph,weighted):
         path.append(i)
         if i==p1:
             break
-        i=previous_node[i]
+        i=parent2[i]
 
-    return dist[p2],path
+    return dist2[p2],path
 
 
 
